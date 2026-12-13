@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FixIt — Local Electricians, Plumbers &amp; Technicians in Bengaluru</title>
+  <link rel="stylesheet" href="shared/style.css">
+  <style>
+    /* Landing Page Specific Styles */
+    .hero-section {
+      padding: 40px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: relative;
+      min-height: 450px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 24px;
+      padding: 24px 0 36px;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 3;
+      padding-top: 24px;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 3;
+      padding-top: 48px;
+      justify-self: end;
+      text-align: left;
+    }
+
+    .hero-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: clamp(46px, 6.8vw, 92px);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    /* 7 Tilted Hero Photos */
+    .hero-photo {
+      position: absolute;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(17, 17, 17, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: #E5E5E5;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hp-1 { width: 170px; height: 118px; top: -12px; left: 10%; transform: rotate(9deg); z-index: 1; }
+    .hp-2 { width: 175px; height: 120px; top: 215px; left: -10px; transform: rotate(-10deg); }
+    .hp-3 { width: 132px; height: 168px; top: 195px; left: 26%; transform: rotate(10deg); }
+    .hp-4 { width: 124px; height: 160px; top: -8px; left: 53%; transform: rotate(-11deg); z-index: 1; }
+    .hp-5 { width: 175px; height: 118px; top: -18px; right: 2%; transform: rotate(8deg); z-index: 1; }
+    .hp-6 { width: 158px; height: 114px; top: 210px; left: 51%; transform: rotate(-7deg); }
+    .hp-7 { width: 136px; height: 176px; top: 265px; right: 9%; transform: rotate(-12deg); }
+
+    .hero-search-wrap {
+      position: relative;
+      z-index: 4;
+      max-width: 640px;
+      margin: 20px auto 0;
+      text-align: center;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text);
+      max-width: 44ch;
+      margin: 0 auto 22px;
+      line-height: 1.45;
+    }
+
+    .hero-search-pill {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 6px 6px 6px 20px;
+      box-shadow: 0 4px 18px rgba(17, 17, 17, 0.05);
+      gap: 8px;
+    }
+
+    .hero-search-pill input,
+    .hero-search-pill select {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 14px;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .hero-search-pill input {
+      flex: 1.3;
+    }
+
+    .hero-search-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .hero-search-pill select {
+      flex: 1;
+      padding: 8px 6px;
+      cursor: pointer;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--cyan-soft);
+      font-size: 12px;
+      font-weight: 500;
+      color: #0E556B;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Editorial 2-Column Sections */
+    .editorial-section {
+      padding: 56px 0 64px;
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      transition: padding-left 0.15s ease;
+    }
+
+    .service-row:first-child {
+      padding-top: 0;
+    }
+
+    .service-row:hover {
+      padding-left: 6px;
+    }
+
+    .service-row-left {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .service-num {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-name {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 700;
+      font-size: clamp(22px, 2.6vw, 32px);
+      letter-spacing: -0.025em;
+    }
+
+    .service-row-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .service-arrow {
+      font-size: 18px;
+      color: var(--text);
+      transition: transform 0.15s ease;
+    }
+
+    .service-row:hover .service-arrow {
+      transform: translateX(4px);
+    }
+
+    .service-thumb {
+      width: 96px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #E5E5E5;
+    }
+
+    /* How It Works */
+    .step-num {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 28ch;
+    }
+
+    @media (max-width: 960px) {
+      .hero-stage {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px 0 24px;
+      }
+      .hero-left {
+        padding-top: 0;
+      }
+      .hero-right {
+        padding-top: 0;
+        justify-self: start;
+      }
+      .hero-photo {
+        display: none;
+      }
+      .editorial-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-search-pill {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 20px;
+        padding: 12px;
+      }
+      .hero-search-divider {
+        width: 100%;
+        height: 1px;
+      }
+      .service-thumb {
+        width: 72px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-stage">
+          <div class="hero-left">
+            <h1 class="hero-title">Something<br>broke?</h1>
+          </div>
+          <div class="hero-right">
+            <p class="hero-title" aria-hidden="true">Fixed by<br>someone<br>nearby.</p>
+          </div>
+
+          <!-- 7 Tilted Editorial Photos -->
+          <div class="hero-photo hp-1"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCbYrmX5WZSPYMuNO1KqyzBnbtJCWy9FOR7S1z2kDHelDg_DPtWa8EvIy_J-FsLg1H-a-ILwn9Jy0AfxFmazcpjybidfcL5NUojfF-ATqqXTQmzZu4-56raJsGFg3RoGuZc0Fvg42qklo9mTHdADN_88zRk1Hkpng9xARjmafi9isBNyL_pqN5GxUty1bTrekmeP4kViDVHTA1gBScnjEJ06ziFIunYcFyAS5f0alUgCUytfDJz5Q" onerror="this.onerror=null;this.src='nikhith/img/service_carpenter.jpg';" alt="Red metal toolbox with steel wrenches"></div>
+          <div class="hero-photo hp-2"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDRnOvzvOVtHy57uCgkmdlgd_6vI1udmMrPX1yisM9k4GZ6eIL0w2sm7kdrF48zo4iTqeBhqpASd8P6lZGdfU4tK2RpdhU1E6irqkMGpcbC8hfphPSQ5V1v7ndemCjLjQZZJpqK-Y9C7d7wXwNlvZcg9nMltm6PW4W9ObwlyruLvi3YB30dxEJBRjQU7gL_GFGNjBzwm-zlqcc3CvIWQMW2pKjyYvko8ckE6UCt9vMoJhETGaU" onerror="this.onerror=null;this.src='nikhith/img/service_appliance.jpg';" alt="Leather work glove on concrete"></div>
+          <div class="hero-photo hp-3"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBUbNVbyB1FHUMlxm8DE0s9WvrMxkHCY-c5CEcsRXjnwta1fm8DUSw2kD6yxQ1_SV_XYpvCZUGVUFOhRNX92OvlLuIIqzOE_hwUG3olaC-gYwHidB2wvni8arS_9ZcGpRKEUVWLvsLOR-zb2U5ur6YO0Cy0ML21J1hSdhsNMyKMsK6F7W9PQnl2oEzLpd85NjHAYDEker-o6wDGUag7xQ-w4Ck8KjxX6n0Lx8PKspuBCFDSPbgY-G2i1oI" onerror="this.onerror=null;this.src='nikhith/img/service_electrician.jpg';" alt="Digital electrical multimeter on workbench"></div>
+          <div class="hero-photo hp-4"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDbudsV4RRAVhByEQUZOY3JocpEzJJYvkRnQYoRGeXd94qusYQufP4eGlebwWbvj0rgEYMdG5hlrkcfCY97pY6yawvHJZrNHER842ACyRGtHhsKyOUgHiTwBY1PnOMBYad4jrNe0X9M72p3Nlz7J-ADOu0wpx5JdzNZeX-TAIVrbBge0JlsUv-qK-BG_zVKDfP-QJaFzGJ8062atkyyygPQTtLzowXCyJjdaKVEEhffu9UGbbTrB6FOq8uE" onerror="this.onerror=null;this.src='nikhith/img/service_plumber.jpg';" alt="Heavy pipe wrench gripping copper pipe"></div>
+          <div class="hero-photo hp-5"><img src="https://lh3.googleusercontent.com/aida/ALJJyrACt4jLaJ_gXiPKeVl_5BJxjEhJbZJBqypgAkcMVYsJJAChWhFZD_3-VzoSoro3Kw5PBkwDVxatNboXt1W4lTCMOSv6qwHATD6GwFVNb5olyJiIyolGmiuIREVDqKrZtzKxRYvaSb6oqhGr8kyB74OHFaRDFt_QyQN0P2OlPqxXwtcPE_ofgXdHzbyGSIeQLos9jFFcqHqVSZ5Q5Zf2Vn1YsZx-ghH_zKbf_iNZ577kq1nPfA" onerror="this.onerror=null;this.src='nikhith/img/service_ac.jpg';" alt="Coiled black electrical cable"></div>
+          <div class="hero-photo hp-6"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBnxwqdjR2GD5WkZrNT0DFI0KZCbZOfPqcSnEbxS6H5N0PQlUhiU0UEp63cQHpyAi4PSxO4q8IE6IC56ESIyd6q9ab7XYl3w8luambBRLDmqhTR-BrWlY-07JE1MPV0wlyo1s7Dp--2oW3Yx08T8_8UqJAHqvFwCqp1lv4JSXO7BoO3H3ZTZ2pTzMWpfUCm9r34ka0QN2xrwMPSIlwF3DRFdxF-qiLjd2SJb64FCru-yMx8GwT1" onerror="this.onerror=null;this.src='nikhith/img/pro_1.jpg';" alt="Technician wiring a wall socket"></div>
+          <div class="hero-photo hp-7"><img src="https://lh3.googleusercontent.com/aida/ALJJyrDrzNa6nA8MuhuD5aXuO1hsSumI6ZKZI62eoM-qf4TuC4YyVG4m9YTvKnwmFExT3cwHlSJFSMldgnCRRkGQ0cnPII4sxWqB8cs2yGpLYG2ECydovXXQkueKNnanLvKAsZzUWdLmlLI1LTY07f4wrCBWvwrqcrt9rJqBz36sWzIK-93kJ1iMA-rh-_MwX8YvUN1paJSe2B7piZLmwJ0PBYiy0Ddw0x1gA162S9Wn2dJX1xactWN2gm-G1S81" onerror="this.onerror=null;this.src='nikhith/img/service_painter.jpg';" alt="Red paint roller on white wall"></div>
+        </div>
+
+        <div class="hero-search-wrap">
+          <p class="hero-sub">Electricians, plumbers and technicians — verified, rated and bookable in minutes.</p>
+          <form class="hero-search-pill" id="hero-search-form" role="search">
+            <input type="text" id="hero-query" placeholder="What needs fixing?" aria-label="What needs fixing">
+            <span class="hero-search-divider" aria-hidden="true"></span>
+            <select id="hero-area" aria-label="Your Bengaluru area">
+              <option value="">Your area (All Bengaluru)</option>
+            </select>
+            <button type="submit" class="btn-pill btn-pill-sm">Search</button>
+          </form>
+          <div class="hero-badge">
+            <span class="hero-badge-dot" aria-hidden="true"></span>
+            <span id="pro-count-badge">12 verified pros across Bengaluru</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="editorial-section rule-top">
+      <div class="container">
+        <div class="editorial-split">
+          <div>
+            <span class="eyebrow">Services</span>
+          </div>
+          <div class="services-list" id="landing-services-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="editorial-section rule-top" id="how-it-works">
+      <div class="container">
+        <div class="editorial-split">
+          <div>
+            <span class="eyebrow">How it works</span>
+          </div>
+          <div class="grid-3">
+            <div>
+              <div class="step-num">01</div>
+              <h3 class="step-title">Describe the issue</h3>
+              <p class="step-desc">Pick a category, select your Bengaluru neighbourhood and choose a convenient two-hour time slot.</p>
+            </div>
+            <div>
+              <div class="step-num">02</div>
+              <h3 class="step-title">Match with a vetted pro</h3>
+              <p class="step-desc">Compare local technicians with verified customer ratings, experience and transparent rupee pricing.</p>
+            </div>
+            <div>
+              <div class="step-num">03</div>
+              <h3 class="step-title">Done in no time</h3>
+              <p class="step-desc">Track your booking from acceptance to completion and pay the technician directly once the work is done.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Rated Nearby Section -->
+    <section class="editorial-section rule-top">
+      <div class="container">
+        <div class="editorial-split">
+          <div>
+            <span class="eyebrow">Top rated nearby</span>
+            <p style="font-size:13px;color:var(--muted);margin-top:8px;">Verified pros available in Bengaluru</p>
+          </div>
+          <div class="grid-4" id="landing-top-providers"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Red Join As A Pro Band -->
+    <section class="join-band">
+      <div class="container">
+        <h2>Good with your hands? Get booked.</h2>
+        <a href="neetushree/signup.html?role=provider" class="btn-pill">Join as a pro &rarr;</a>
+        <p class="join-band-sub">Set your own hours. Find local jobs in Bengaluru. Transparent payouts.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="shared/data.js"></script>
+  <script src="shared/auth.js"></script>
+  <script src="shared/navbar.js"></script>
+  <script src="nikhith/landing.js"></script>
+</body>
+</html>
