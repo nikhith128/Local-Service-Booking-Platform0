@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .status-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: var(--white);
+    }
+    .booking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 72px;
+    }
+    .booking-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .booking-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container" id="my-bookings-root">
+      <div class="page-header">
+        <span class="eyebrow">Customer bookings</span>
+        <h1>My bookings</h1>
+        <p>Track upcoming visits, cancel pending requests, or review completed repairs.</p>
+      </div>
+
+      <div id="bookings-banner" class="alert-box alert-success" hidden></div>
+
+      <div class="status-tabs" id="booking-tabs" role="tablist" aria-label="Filter bookings by status">
+        <button type="button" class="tab-pill active" data-status="All">All</button>
+        <button type="button" class="tab-pill" data-status="Pending">Pending</button>
+        <button type="button" class="tab-pill" data-status="Accepted">Accepted</button>
+        <button type="button" class="tab-pill" data-status="In progress">In progress</button>
+        <button type="button" class="tab-pill" data-status="Completed">Completed</button>
+        <button type="button" class="tab-pill" data-status="Cancelled">Cancelled</button>
+      </div>
+
+      <div id="bookings-list" class="booking-list"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="my-bookings.js"></script>
+</body>
+</html>

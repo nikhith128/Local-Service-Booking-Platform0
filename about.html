@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .about-split {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 48px 0;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) {
+      .about-split {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">About FixIt</span>
+        <h1>Built in Bengaluru for everyday home repairs.</h1>
+        <p>FixIt connects households across Bengaluru with verified local electricians, plumbers, AC technicians, carpenters, painters and appliance specialists.</p>
+      </div>
+
+      <section class="about-split rule-top">
+        <div><span class="eyebrow">Why we built it</span></div>
+        <div style="max-width:65ch;">
+          <h2 style="font-size:28px;margin-bottom:14px;">Honest pricing, real neighbourhood pros.</h2>
+          <p style="color:var(--muted);margin:0 0 16px;">Finding a reliable electrician or plumber in Indiranagar, Koramangala or Jayanagar usually means calling five numbers and guessing the visit fee. FixIt puts transparent rupee visit fees, real customer reviews and two-hour booking slots in one clean place.</p>
+          <p style="color:var(--muted);margin:0;">Every technician who signs up is reviewed by an administrator before appearing in search, and customers pay the technician directly after the repair is completed.</p>
+        </div>
+      </section>
+
+      <section class="about-split rule-top" style="padding-bottom:72px;">
+        <div><span class="eyebrow">The 5-student team</span></div>
+        <div class="team-grid">
+          <div class="surface-card">
+            <span class="eyebrow">Landing &amp; Visuals</span>
+            <h3 style="font-size:20px;margin:6px 0 6px;">Nikhith</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Editorial landing page, hero collage, search routing and visual assets.</p>
+          </div>
+          <div class="surface-card">
+            <span class="eyebrow">Bookings &amp; Ops</span>
+            <h3 style="font-size:20px;margin:6px 0 6px;">Naveen</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Customer bookings tracker, provider dashboard, about and contact pages.</p>
+          </div>
+          <div class="surface-card">
+            <span class="eyebrow">Discovery &amp; Auth</span>
+            <h3 style="font-size:20px;margin:6px 0 6px;">Neetushree</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Multi-filter services directory, login and customer/provider signup.</p>
+          </div>
+          <div class="surface-card">
+            <span class="eyebrow">Profiles &amp; Reviews</span>
+            <h3 style="font-size:20px;margin:6px 0 6px;">Neha</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Technician profile pages, booking scheduler and verified post-job reviews.</p>
+          </div>
+          <div class="surface-card">
+            <span class="eyebrow">Admin &amp; Controls</span>
+            <h3 style="font-size:20px;margin:6px 0 6px;">Nitin</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted);">Admin verification console, category management and provider profile editor.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script>
+    window.FixItNav.init({ root: '../', active: 'about' });
+  </script>
+</body>
+</html>
