@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .filters-bar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.4fr repeat(4, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 72px;
+    }
+
+    .provider-list-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .provider-list-card:hover {
+      border-color: var(--text);
+    }
+
+    .provider-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .avail-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: #EFFAF3;
+      color: #165B31;
+    }
+
+    .avail-tag.off {
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .filters-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .providers-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .filters-bar {
+        grid-template-columns: 1fr;
+      }
+      .providers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Browse technicians</span>
+        <h1>Verified pros across Bengaluru</h1>
+        <p>Filter by service category, neighbourhood, minimum rating and starting visit fee.</p>
+      </div>
+
+      <form class="filters-bar" id="filters-form">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-q">Search</label>
+          <input class="form-input" type="text" id="filter-q" placeholder="Name, skill or issue...">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-category">Category</label>
+          <select class="form-select" id="filter-category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-area">Area</label>
+          <select class="form-select" id="filter-area">
+            <option value="">All Bengaluru</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-rating">Rating</label>
+          <select class="form-select" id="filter-rating">
+            <option value="0">Any rating</option>
+            <option value="4.5">4.5 &amp; above</option>
+            <option value="4.8">4.8 &amp; above</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-price">Max visit fee</label>
+          <select class="form-select" id="filter-price">
+            <option value="9999">Any price</option>
+            <option value="300">Up to &#8377;300</option>
+            <option value="400">Up to &#8377;400</option>
+            <option value="550">Up to &#8377;550</option>
+          </select>
+        </div>
+        <button type="button" class="btn-pill btn-pill-outline btn-pill-sm" id="reset-filters-btn">Reset</button>
+      </form>
+
+      <div class="results-meta">
+        <span id="results-count" class="tabular-nums">Showing 0 technicians</span>
+      </div>
+
+      <div id="providers-container"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="services.js"></script>
+</body>
+</html>
