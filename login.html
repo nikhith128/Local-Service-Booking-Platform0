@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .auth-wrap {
+      max-width: 460px;
+      margin: 48px auto 80px;
+    }
+    .demo-logins {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .demo-btn-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 480px) {
+      .demo-btn-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container">
+      <div class="auth-wrap surface-card">
+        <span class="eyebrow">Account access</span>
+        <h1 style="font-size:32px;margin:8px 0 6px;">Sign in to FixIt</h1>
+        <p style="color:var(--muted);margin:0 0 24px;font-size:14px;">Book technicians, manage your jobs, or review new pros.</p>
+
+        <div id="login-error" class="alert-box alert-error" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email address</label>
+            <input class="form-input" type="email" id="login-email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-input" type="password" id="login-password" required placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-pill" style="width:100%;">Sign in &rarr;</button>
+        </form>
+
+        <p style="text-align:center;font-size:14px;color:var(--muted);margin:18px 0 0;">
+          New to FixIt? <a href="signup.html" style="color:var(--text);font-weight:600;text-decoration:underline;">Create an account</a>
+        </p>
+
+        <div class="demo-logins">
+          <span class="eyebrow">Quick demo logins</span>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">One-click fill and sign in for testing all three roles:</p>
+          <div class="demo-btn-row">
+            <button type="button" class="btn-pill btn-pill-outline btn-pill-sm" data-demo-email="aarav@fixit.in" data-demo-pass="customer123">Customer</button>
+            <button type="button" class="btn-pill btn-pill-outline btn-pill-sm" data-demo-email="kiran@fixit.in" data-demo-pass="provider123">Provider</button>
+            <button type="button" class="btn-pill btn-pill-outline btn-pill-sm" data-demo-email="admin@fixit.in" data-demo-pass="admin123">Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

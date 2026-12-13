@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — FixIt Bengaluru</title>
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    .auth-wrap {
+      max-width: 520px;
+      margin: 48px auto 80px;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 22px;
+    }
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .role-tab.active {
+      background: var(--white);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(17, 17, 17, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div id="site-navbar"></div>
+
+  <main>
+    <div class="container">
+      <div class="auth-wrap surface-card">
+        <span class="eyebrow">Get started</span>
+        <h1 style="font-size:32px;margin:8px 0 6px;">Create your FixIt account</h1>
+        <p style="color:var(--muted);margin:0 0 20px;font-size:14px;">Book local technicians or join as a verified Bengaluru pro.</p>
+
+        <div class="role-tabs" role="tablist" aria-label="Account type">
+          <button type="button" class="role-tab active" data-role="customer" role="tab" aria-selected="true">I need a service</button>
+          <button type="button" class="role-tab" data-role="provider" role="tab" aria-selected="false">Join as a pro</button>
+        </div>
+
+        <div id="signup-error" class="alert-box alert-error" hidden></div>
+
+        <form id="signup-form" novalidate>
+          <input type="hidden" id="signup-role" value="customer">
+
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full name</label>
+            <input class="form-input" type="text" id="signup-name" required placeholder="e.g. Rohan Kulkarni">
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="signup-email">Email</label>
+              <input class="form-input" type="email" id="signup-email" required placeholder="rohan@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="signup-phone">Phone number</label>
+              <input class="form-input" type="tel" id="signup-phone" required placeholder="+91 98450 00000">
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="signup-area">Bengaluru area</label>
+              <select class="form-select" id="signup-area"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="signup-password">Password</label>
+              <input class="form-input" type="password" id="signup-password" required placeholder="At least 6 characters">
+            </div>
+          </div>
+
+          <div id="provider-fields" hidden>
+            <div class="alert-box alert-info" style="font-size:13px;">
+              New provider profiles are reviewed by an Admin before appearing in public search results.
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="signup-category">Primary category</label>
+                <select class="form-select" id="signup-category"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="signup-price">Starting visit fee (&#8377;)</label>
+                <input class="form-input" type="number" id="signup-price" min="99" max="5000" value="299">
+              </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="signup-exp">Experience (years)</label>
+                <input class="form-input" type="number" id="signup-exp" min="0" max="50" value="3">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="signup-skills">Key skills (comma separated)</label>
+                <input class="form-input" type="text" id="signup-skills" placeholder="Wiring, Fans, MCB">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-pill" style="width:100%;margin-top:4px;">Create account &rarr;</button>
+        </form>
+
+        <p style="text-align:center;font-size:14px;color:var(--muted);margin:18px 0 0;">
+          Already have an account? <a href="login.html" style="color:var(--text);font-weight:600;text-decoration:underline;">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../shared/data.js"></script>
+  <script src="../shared/auth.js"></script>
+  <script src="../shared/navbar.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>
